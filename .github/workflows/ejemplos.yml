@@ -1,0 +1,50 @@
+name: Statement examples
+
+on:
+  push:
+    branches: [ejemplos-enunciado]
+
+permissions: {}
+
+jobs:
+  failed-step:
+    runs-on: ubuntu-24.04
+    steps:
+      - id: check
+        run: exit 1
+        continue-on-error: true
+      - name: "Statement: conclusion"
+        if: steps.check.conclusion == 'failure'
+        run: echo "The step failed"
+      - name: "Fixed: outcome"
+        if: steps.check.outcome == 'failure'
+        run: echo "The step failed"
+
+  unknown-fields:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: "Statement: strategy.os and job.name"
+        env:
+          SYSTEM: ${{ strategy.os }}
+          JOB: ${{ job.name }}
+        run: echo "System=[$SYSTEM] Job=[$JOB]"
+      - name: "Fixed: matrix.os and github.job"
+        env:
+          SYSTEM: ${{ matrix.os }}
+          JOB: ${{ github.job }}
+        run: echo "System=[$SYSTEM] Job=[$JOB]"
+
+  # This job fails on purpose
+  failed-job:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1
+      - name: "Statement: job.status"
+        if: job.status == 'failure'
+        run: echo "The job failed"
+      - name: "Fixed: failure()"
+        if: failure()
+        run: echo "The job failed"
