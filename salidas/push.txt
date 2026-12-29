@@ -1,0 +1,37 @@
+diagnostics	Safe diagnostics	Run echo "Event: $EVENT"
+diagnostics	Safe diagnostics	echo "Event: $EVENT"
+diagnostics	Safe diagnostics	echo "Runner: $SYSTEM"
+diagnostics	Safe diagnostics	echo "Job status: $STATUS"
+diagnostics	Safe diagnostics	echo "DEPLOY_TOKEN is set: $TOKEN_IS_SET"
+diagnostics	Safe diagnostics	shell: /usr/bin/bash -e {0}
+diagnostics	Safe diagnostics	env:
+diagnostics	Safe diagnostics	  APP_NAME: demo-app
+diagnostics	Safe diagnostics	  EVENT: push
+diagnostics	Safe diagnostics	  SYSTEM: Linux X64
+diagnostics	Safe diagnostics	  STATUS: success
+diagnostics	Safe diagnostics	  TOKEN_IS_SET: true
+diagnostics	Safe diagnostics	Event: push
+diagnostics	Safe diagnostics	Runner: Linux X64
+diagnostics	Safe diagnostics	Job status: success
+diagnostics	Safe diagnostics	DEPLOY_TOKEN is set: true
+diagnostics	Choose the environment	Run echo "environment=$TARGET" >> "$GITHUB_OUTPUT"
+diagnostics	Choose the environment	echo "environment=$TARGET" >> "$GITHUB_OUTPUT"
+diagnostics	Choose the environment	shell: /usr/bin/bash -e {0}
+diagnostics	Choose the environment	env:
+diagnostics	Choose the environment	  APP_NAME: demo-app
+diagnostics	Choose the environment	  TARGET: pruebas
+deploy	Started by a push	Run echo "Automatic run"
+deploy	Started by a push	echo "Automatic run"
+deploy	Started by a push	shell: /usr/bin/bash -e {0}
+deploy	Started by a push	env:
+deploy	Started by a push	  APP_NAME: demo-app
+deploy	Started by a push	  TARGET: pruebas
+deploy	Started by a push	Automatic run
+deploy	Deploy	Run echo "Deploying $APP_NAME to $TARGET using $API_URL"
+deploy	Deploy	echo "Deploying $APP_NAME to $TARGET using $API_URL"
+deploy	Deploy	shell: /usr/bin/bash -e {0}
+deploy	Deploy	env:
+deploy	Deploy	  APP_NAME: demo-app
+deploy	Deploy	  TARGET: pruebas
+deploy	Deploy	  API_URL: https://api.example.com
+deploy	Deploy	Deploying demo-app to pruebas using https://api.example.com

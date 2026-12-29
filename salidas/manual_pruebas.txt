@@ -1,0 +1,29 @@
+diagnostics	Safe diagnostics	Run echo "Event: $EVENT"
+diagnostics	Safe diagnostics	echo "Event: $EVENT"
+diagnostics	Safe diagnostics	echo "Runner: $SYSTEM"
+diagnostics	Safe diagnostics	echo "Job status: $STATUS"
+diagnostics	Safe diagnostics	echo "DEPLOY_TOKEN is set: $TOKEN_IS_SET"
+diagnostics	Safe diagnostics	shell: /usr/bin/bash -e {0}
+diagnostics	Safe diagnostics	env:
+diagnostics	Safe diagnostics	  APP_NAME: demo-app
+diagnostics	Safe diagnostics	  EVENT: workflow_dispatch
+diagnostics	Safe diagnostics	  SYSTEM: Linux X64
+diagnostics	Safe diagnostics	  STATUS: success
+diagnostics	Safe diagnostics	  TOKEN_IS_SET: true
+diagnostics	Safe diagnostics	Event: workflow_dispatch
+diagnostics	Safe diagnostics	Runner: Linux X64
+diagnostics	Safe diagnostics	Job status: success
+diagnostics	Safe diagnostics	DEPLOY_TOKEN is set: true
+diagnostics	Choose the environment	Run echo "environment=$TARGET" >> "$GITHUB_OUTPUT"
+diagnostics	Choose the environment	echo "environment=$TARGET" >> "$GITHUB_OUTPUT"
+diagnostics	Choose the environment	shell: /usr/bin/bash -e {0}
+diagnostics	Choose the environment	env:
+diagnostics	Choose the environment	  APP_NAME: demo-app
+diagnostics	Choose the environment	  TARGET: pruebas
+deploy	Started by hand	Run echo "Manual run"
+deploy	Started by hand	echo "Manual run"
+deploy	Started by hand	shell: /usr/bin/bash -e {0}
+deploy	Started by hand	env:
+deploy	Started by hand	  APP_NAME: demo-app
+deploy	Started by hand	  TARGET: pruebas
+deploy	Started by hand	Manual run
