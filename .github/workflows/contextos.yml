@@ -1,0 +1,78 @@
+name: Contexts
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [pruebas, produccion]
+        default: pruebas
+      dry_run:
+        description: Only simulate the deployment
+        type: boolean
+        default: true
+
+permissions: {}
+
+env:
+  APP_NAME: demo-app
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    outputs:
+      environment: ${{ steps.target.outputs.environment }}
+    steps:
+      # Only a fixed list of harmless fields is printed, never a whole context
+      - name: Safe diagnostics
+        env:
+          EVENT: ${{ github.event_name }}
+          SYSTEM: ${{ runner.os }} ${{ runner.arch }}
+          STATUS: ${{ job.status }}
+          TOKEN_IS_SET: ${{ secrets.DEPLOY_TOKEN != '' }}
+        run: |
+          echo "Event: $EVENT"
+          echo "Runner: $SYSTEM"
+          echo "Job status: $STATUS"
+          echo "DEPLOY_TOKEN is set: $TOKEN_IS_SET"
+
+      # A push has no inputs, so it uses the test environment
+      - name: Choose the environment
+        id: target
+        env:
+          TARGET: ${{ inputs.environment || 'pruebas' }}
+        run: echo "environment=$TARGET" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    runs-on: ubuntu-24.04
+    needs: diagnostics
+    env:
+      TARGET: ${{ needs.diagnostics.outputs.environment }}
+    steps:
+      - name: Started by a push
+        if: github.event_name == 'push'
+        run: echo "Automatic run"
+
+      - name: Started by hand
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "Manual run"
+
+      - name: Check the production token
+        if: env.TARGET == 'produccion'
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "Error: DEPLOY_TOKEN is not set."
+            exit 1
+          fi
+          echo "The token is ready"
+
+      - name: Deploy
+        if: ${{ !inputs.dry_run }}
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: echo "Deploying $APP_NAME to $TARGET using $API_URL"
